@@ -318,7 +318,7 @@ func testGetConfigurationWithFileContentEnv(t *testing.T, fileName string, wantE
 	t.Helper()
 	b, err := bootstrapFileReadFunc(fileName)
 	if err != nil {
-		t.Skip(err)
+		t.Skipf("no bootstrap content to inject via the file-content env var for case %q: %v", fileName, err)
 	}
 	origBootstrapContent := envconfig.XDSBootstrapFileContent
 	envconfig.XDSBootstrapFileContent = string(b)

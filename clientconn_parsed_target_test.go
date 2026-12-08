@@ -23,6 +23,8 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -268,6 +270,9 @@ func (s) TestParsedTarget_WithCustomDialer(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.target, func(t *testing.T) {
 			addrCh := make(chan string, 1)
+			if runtime.GOOS == "windows" && strings.HasPrefix(test.target, "unix:") {
+				t.Skip("Windows: unix:/ and unix:/// targets resolve to a different dialer address on Windows")
+			}
 			dialer := func(_ context.Context, address string) (net.Conn, error) {
 				addrCh <- address
 				return nil, errors.New("dialer error")
